@@ -1,5 +1,11 @@
 * {
   box-sizing: border-box;
+}
+
+img,
+svg,
+video,
+canvas {
   max-width: 100%;
 }
 html, body {
@@ -78,6 +84,11 @@ html, body {
       font-size: 2.7em;
     }
    }
+
+  h1.head-hero {
+    font-size: clamp(2.5rem, 8vw, 5.8rem);
+    line-height: 1.08;
+  }
 
 /* WHY WE’RE YOUR BEST CHOICE */
 
@@ -345,14 +356,14 @@ html, body {
       justify-content: center;
       align-items: center;
       opacity: 0;
-      /* transition: opacity 0.4s ease; */
       text-align: center;
-       transform: translateY(100px); 
+      transform: translateY(100px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
     }
 
     .slide-g:hover .overlay-text {
       opacity: 1;
-       transform: translateY(0); 
+      transform: translateY(0);
     }
 
     .overlay-text h5 {
@@ -543,5 +554,16 @@ html, body {
         width: 90%;
       }
      }
+
+@media (prefers-reduced-motion: reduce) {
+  .slider-g-track {
+    animation: none;
+  }
+
+  .slide-g img,
+  .overlay-text {
+    transition: none;
+  }
+}
 
  
